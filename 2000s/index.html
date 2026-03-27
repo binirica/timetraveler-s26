@@ -13,21 +13,22 @@
     margin:0;
     padding:0;
     background-color:#121212;
-    font-family:Georgia, serif;
+    font-family:Arial, Helvetica, sans-serif;
     color:#D8B3FF;
-    height:700vh;
+    max-width: 100%;
     position:relative;
     overflow-x:hidden;
   }
 
 /* NAV */
 nav a {
-  display: inline-block;     
-  margin: 1vh 1vw;             
-  padding: 0.5vh 1vw;          
-  font-size: 1.3vw;
-  border: 0.3vh dashed;
-  border-radius: 0.5vh;
+  display: inline-block;  
+  margin: 15px;       
+  padding: 10px; 
+  font-family: Arial, Helvetica, sans-serif;         
+  font-size: 20px;
+  border: 2px dashed;
+  border-radius: 5px;
   text-decoration: none;
   white-space: nowrap;       
   transition: background-color 0.3s, color 0.3s, transform 0.3s;
@@ -39,45 +40,247 @@ nav a:hover{background-color:rgba(255,110,219,0.5);color:#121212;transform:scale
 nav a:active{background-color:rgba(196,130,255,0.5);color:#121212;transform:scale(0.95) rotate(-2deg);}
 
 /* THREADS */
-.h-thread,.v-thread{
-  position:absolute;
-  font-size:1.4vw;
-  line-height:1.4;
-  border:0.2vh dashed;
-  padding:0.3vh 0.5vw;
-  transition: transform 0.3s ease-in-out;
-  transform-origin:center;
-}
-.h-thread span,.v-thread span{
-  display:inline-block;
-  margin:0.2vh 0.5vw;
-  padding:0.3vh 0.5vw;
-  background-color:rgba(216,179,255,0.15);
-  border:0.2vh dashed rgba(255,110,219,0.3);
-  transition:transform 0.3s,background-color 0.3s;
-}
-.h-thread span:hover,.v-thread div:hover{
-  transform:scaleX(1.5) scaleY(1.2);
-  background-color:rgba(255,110,219,0.5);
-}
-.highlight{background-color:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.5);}
 
-/* Vertical threads read vertically */
-.v-thread div{
-  display:block;
-  text-align:center;
-  padding:0.1vh 0;
+/* Weft*/
+.h-thread-left {
+  position:absolute;
+  display: block;
+  background-color:rgba(216,179,255,0.15);
+  border:2px dashed rgba(255,110,219,0.3);
+  padding: 10px;
+  top: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size:15px;
+  text-align: center; 
 }
+
+.animate-weft-left {
+  animation-name: h-threading-left;
+  animation-duration: 60s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.h-thread-right {
+  position:absolute;
+  display: block;
+  background-color:rgba(216,179,255,0.15);
+  border:2px dashed rgba(255,110,219,0.3);
+  padding:10px;
+  top: 500px;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size:15px;
+  text-align: center; 
+}
+
+.animate-weft-right {
+  animation-name: h-threading-right;
+  animation-duration: 60s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Warp 1*/
+.v-thread-up-1 {
+  position: absolute;
+  display: block;
+  background-color:rgba(216,179,255,0.15);
+  border-left: 2px dashed rgba(255,110,219,0.3);
+  border-right: 2px dashed rgba(255,110,219,0.3);
+  writing-mode: vertical-rl;
+  width: auto;
+  white-space: nowrap;
+  left:300px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  text-align: center; 
+}
+
+.animate-warp-up-1 {
+  animation-name: v-threading-up-1;
+  animation-duration: 60s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.v-thread-down-1 {
+  position: absolute;
+  display:block;
+  background-color:rgba(216,179,255,0.15);
+  border-left: 2px dashed rgba(255,110,219,0.3);
+  border-right: 2px dashed rgba(255,110,219,0.3);
+  writing-mode: vertical-rl;
+  width: auto; 
+  white-space: nowrap;
+  left:650px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  text-align: center; 
+}
+
+.animate-warp-down-1 {
+  animation-name: v-threading-down-1;
+  animation-duration: 60s; 
+  animation-delay: 30s;
+  animation-timing-function: linear; 
+  animation-iteration-count: infinite; 
+  visibility: hidden;
+}
+
+/* Warp 2*/
+.v-thread-up-2 {
+  position: absolute;
+  display: block;
+  background-color:rgba(216,179,255,0.15);
+  border-left: 2px dashed rgba(255,110,219,0.3);
+  border-right: 2px dashed rgba(255,110,219,0.3);
+  writing-mode: vertical-rl;
+  width: auto;
+  white-space: nowrap;
+  left: 1000px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  text-align: center; 
+}
+
+.animate-warp-up-2 {
+  animation-name: v-threading-up-2;
+  animation-duration: 60s;
+  animation-delay: 60s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  visibility: hidden;
+}
+
+.v-thread-down-2 {
+  position: absolute;
+  display:block;
+  background-color:rgba(216,179,255,0.15);
+  border-left: 2px dashed rgba(255,110,219,0.3);
+  border-right: 2px dashed rgba(255,110,219,0.3);
+  writing-mode: vertical-rl;
+  width: auto; 
+  white-space: nowrap;
+  left:1350px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 30px;
+  text-align: center; 
+}
+
+.animate-warp-down-2 {
+  animation-name: v-threading-down-2;
+  animation-duration: 60s; 
+  animation-delay: 90s;
+  animation-timing-function: linear; 
+  animation-iteration-count: infinite; 
+  visibility: hidden;
+}
+
+/* Hover */
+
 
 /* Keyframes */
-@keyframes h-fill-unravel{0%{left:-100%;opacity:0.5;}40%{left:40%;opacity:1;}60%{left:60%;opacity:1;}100%{left:100%;opacity:0.5;}}
-@keyframes v-fill-unravel{0%{top:-100%;opacity:0.5;}40%{top:40%;opacity:1;}60%{top:60%;opacity:1;}100%{top:100%;opacity:0.5;}}
 
-/* Assign animation */
-.h-thread{animation-name:h-fill-unravel;animation-timing-function:linear;animation-iteration-count:infinite;}
-.v-thread{animation-name:v-fill-unravel;animation-timing-function:linear;animation-iteration-count:infinite;}
+@keyframes h-threading-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+
+}
+@keyframes h-threading-right {
+    0% {
+    transform: translateX(0%); 
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+  
+}
+
+@keyframes v-threading-up-1 {
+    0% {
+        transform: translateY(100%); 
+    }
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes v-threading-down-1 {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+
+    0% {
+    visibility: hidden;
+    opacity: 0;
+    }
+    1% {
+      visibility: visible; 
+      opacity: .5;
+    }
+    100% {
+    visibility: visible;
+    opacity: 1;
+    }
+}
+
+@keyframes v-threading-up-2 {
+    0% {
+        transform: translateY(100%); 
+    }
+    100% {
+        transform: translateY(-100%);
+    }
+    
+    0% {
+    visibility: hidden;
+    opacity: 0;
+    }
+    1% {
+      visibility: visible; 
+      opacity: .5;
+    }
+    100% {
+    visibility: visible;
+    opacity: 1;
+    }
+}
+
+@keyframes v-threading-down-2 {
+    0% {
+        transform: translateY(-100%);
+    }
+    100% {
+        transform: translateY(100%);
+    }
+
+    0% {
+    visibility: hidden;
+    opacity: 0;
+    }
+    1% {
+      visibility: visible; 
+      opacity: .5;
+    }
+    100% {
+    visibility: visible;
+    opacity: 1;
+    }
+}
 </style>
 </head>
+
 <body>
 <!-- nav -->
 <nav>
@@ -87,52 +290,44 @@ nav a:active{background-color:rgba(196,130,255,0.5);color:#121212;transform:scal
   <a href="../2010s/">2010s</a>
 </nav>
 
-<!-- quote -->
-<div class="h-thread" style="top:5vh; left:5vw; animation-duration:30s;">
-  <span class="highlight">"In her hand she held her breath. In the morning her arms were sore, like she had been trying to fly."</span>
+<!-- Weft Left-->
+<div class="h-thread-left">
+  <p class= "animate-weft-left">The term <i>handmade</i> usually refers to objects made by hand or by using simple tools rather than machines. The result may be homely — as in a child's clay ashtray — or exquisite — as in a pair of bespoke brogues. Handmade web pages flourished in the mid-to-late-1990s, in the brief period after the academic web and before the corporate web. ‘Handmade’ is by no means the only or best term to define the web of this period. In her essay, <a href="https://art.teleportacia.org/observation/vernacular/">A Vernacular Web</a>(2005), Olia Lialina describes the web of the mid-1990s as: bright, rich, personal, slow and under construction. It was a web of sudden connections and personal links. Pages were built on the edge of tomorrow, full of hope for a faster connection and a more powerful computer... it was a web of amateurs soon to be washed away by dot.com ambitions, professional authoring tools and guidelines designed by usability experts. For more information on Olia Lialina and Dragan Espenschied's excellent research on the amateur web, see: <a href="https://blog.geocities.institute/about">One Terabyte of Kilobyte Age: Digging through the Geocities Torrent</a>.I made my first web-based work in 1995. I made my first web-based work in 1995. The impetus for <a href="https://luckysoap.com/butterflies/parasite.html">Fishes & Flying Things</a> came from the material practices of fine art and book-making. The text evolved from an installation art exhibition I had on at the time. From this text, I created a small book-work which was meant to tell a circular story but when people got to the end they stopped reading because that’s the way books work. In the web version, the last page linked to the first; the story circled round and round. Of the installation, no physical evidence remains. Of the book-work, only one copy. The QuarkExpress file is stored on a 44 MB SyQuest cartridge which I still own, but the contents of which I can no longer access. The handmade website, on the other hand, is still online and it still works. The handmade web emerged at a time when print and digital enjoyed a more symbiotic relationship. This is evident in the early output of the <a href="http://tracearchive.ntu.ac.uk/index.asp">trAce Online Writing Centre</a> founded at Nottingham Trent University in 1995. Over the next decade trAce evolved into one of the most influential online writing communities in the world. trAce’s first output was a <a href="http://tracearchive.ntu.ac.uk/writersforthefuture/1995/">word-processed photocopied booklet</a> which contained links to websites distributing journals and zines. Fittingly, trAce’s last output was also a print booklet, in which it is stated: The trAce community embraced both camps, and some early chatlogs contain lively discussions about the use of mixed media in writing… The creative hypertexts and hypermedia in the trAce Archive can easily be compared to the multifarious pages of an artist’s book. (PDF <a href="http://tracearchive.ntu.ac.uk/traces/traces.pdf">trAces: A Commemoration of Ten Years of Artistic Innovation at trAce</a>, page 14) One of the many interesting things about the <a href="http://tracearchive.ntu.ac.uk/index.asp">online archive</a> of the trAce Online Writing Centre is how much it reflects the context of the creation and dissemination of its contents. Whereas archives held in museums or libraries generally contain artifacts created elsewhere — manuscripts illuminated in a monastery, for example, or photographs developed in a darkroom — the handmade web pages contained in this online archive continue to exist in the medium within which they were created. That said, the frames through which we view them continue to change. In "Media Archaeology: Method and Machine versus History and Narrative of Media" (2011) Wolfgang Ernst observes: "If a radio from a museum collection is reactivated to play broadcast channels of the present, it changes its status: it is not a historical object anymore but actively generates sensual and informational presence." Similarly, when viewing old web pages in modern browsers we are confronted with a temporal paradox. Layer upon layer of <a href="http://tracearchive.ntu.ac.uk/cyberfest/index.htm">dated web-design aesthetics</a> overlap and peel like wallpaper, revealing earlier versions beneath. Pages optimised for lower resolutions now take <a href="http://tracearchive.ntu.ac.uk/frame5/">less than a third of the screen</a>. Ghosts of browsers past mingle with occasional page errors, dead links, and missing images. Sound files play automatically. Warnings abound, issued from earlier eras, addressed to readers who are not us. For example, M.D. Coverley’s <a href="http://tracearchive.ntu.ac.uk/frame5/coverley/index.html">The Personalization of Complexity</a> (2001) "explores the ways in which each of our personal computers have become idiosyncratic, individualized entities, only sometimes manageable by the owners." Fittingly, the piece itself warns that it is viewable only on Level 4 and 5 Microsoft Internet Explorer and Level 4 Netscape. Netscape 6 will not support many of the features in this essay. These are not artifacts of a dead web but rather, signposts on a map of a living web pointing to a web as it once was, a web in progress, a web in the making. In <a href="https://dashes.com/2012/12/13/the-web-we-lost/">The Web We Lost</a> (2012), Anil Dash writes: "In the early days of the social web, there was a broad expectation that regular people might own their own identities by having their own websites, instead of being dependent on a few big sites to host their online identity." In February 2015 the online journal QUARTZ published an article with the provocative headline: <a href="https://qz.com/333313/milliions-of-facebook-users-have-no-idea-theyre-using-the-internet">Millions of Facebook users have no idea they’re using the internet</a>. As the article states: "This is more than a matter of semantics. The expectations and behaviors of the next billion people to come online will have profound effects on how the internet evolves." In October 2014 the online journal GIZMODO published an article heralding <a href="https://gizmodo.com/the-great-web-1-0-revival-1651487835">The Great Web 1.0 Revival</a>. Its author Kyle Chayka observed: The booming size of today's mainstream social networks and the constant level of noise we have to deal with has inspired a sudden return to a time when the internet was quieter, safer, and more intimate…We're nostalgic for the close-knit, DIY nature of the early web, where everything was smaller...The DIY aesthetics and practices of the mid-1990s have been embraced by the anti-social network TILDE.CLUB, which hosts a small community of users on a single unix computer. For some, <a href="https://tilde.club/">TILDE.CLUB</a>serves as a platform for revisiting amateur web aesthetics in a contemporary context. For example, on her page, Olia Lialina invites users to view a new net art work <a href="https://tilde.club/~olialia/">640x480</a> - a 4-tab browser installation. For many others however, TILDE.CLUB has served as little more than a hip territory to occupy. Many pages remain blank. <a href="http://tilde.club/~nickc/">http://tilde.club/~nickc/</a> <a href="http://tilde.club/~bwalker/">http://tilde.club/~bwalker/</a>" <a href="http://tilde.club/~willy/">http://tilde.club/~willy/</a> In other corners of the internet, Web 1.0 aesthetics have never disappeared. <a href="https://luckysoap.com/">My own website</a>, including this page, which uses fixed-width table cells, is based on a template I created in HomeSite in 1997. Web 1.0 aesthetics persist in source code and stated objectives of the massive <a href="https://www.ubuweb.com/">Ubu Web</a> site, an "independent resource dedicated to all strains of the avant-garde, ethnopoetics, and outsider arts." On 16 December 2014, the founder of <a href="https://x.com/ubuweb/status/545074372093165568">boasted on Twitter</a> that "the whole damn site is still hand-coded in html 1.0 in bbedit, from templates made in 1996." I shall put off updating my website templates until out-of-date design is no longer cool. For most of its history web pages have been read on desktop or laptop computers. Readers have had the option of right-clicking on any page, selecting View Page Source, copying, pasting, and re-writing the source code. In this manner, readers become writers. In February 2015, Matthew Rothberg created a website called <a href="https://github.com/mroth/unindexed">Unindexed</a> which continuously searched Google for itself. It survived for 22 days before being indexed, at which point it was permanently deleted. Rothberg has since shared the <a href="https://github.com/mroth/unindexed">source code on GitHub</a>, so you too can create a website which self-destructs the moment Google indexes it. Dozens of readers have re-written the source code of Nick Montfort’s <a href="https://nickm.com/poems/taroko_gorge.html">Taroko Gorge</a> (2008). For many, this was their first experience 'making' a computer-generated text. I have rewritten <a href="https://nickm.com/poems/taroko_gorge.html">Taroko Gorge</a> three times. Further to the close relation between the handmade web and ephemeral print materials, excerpts of output and source code from the first iteration, <a href="https://luckysoap.com/generations/gorge.html">Gorge</a>(2010), were published in my very small press print book <a href="https://luckysoap.com/generations/generations.html">GENERATION[S]</a> (2010), which, I believe, is now only available as a PDF. <a href="https://luckysoap.com/generations/gorge.html">Gorge</a> is a never-ending tract of computer-generated text spewing verse approximations, poetic paroxysms on food, consumption, decadence, and desire. Consider the manual labour carried out by the mouse hand in Daniel Eatock's <a href="https://www.onemilescroll.com/">The One Mile Scroll</a> (2008) A few entries appear at the top of the screen - Denver, The Mile High City - my grandfather’s grave, Denver - after that we scroll and scroll. The hand is made to work. Through the labour of the body the virtual space of the browser window is transformed into an actual, physical distance. Ironically, handheld devices have distanced us from the handmade web. In <a href="https://theliteraryplatform.com/news/2014/08/from-the-digital-to-the-bookbound/">Reading Writing Interfaces: From the Digital to the Bookbound</a>(2014), Lori Emerson argues: "The iPad works because users can’t know how it works" (15). Reading the web on an iPhone, iPad, or similar device, readers do not have the option of viewing the page source. The iPad provides consumers with access to materials created by others, but cannot easily be used as a tool in the handcrafting of new materials. In today's highly commercialised web of multinational corporations, proprietary applications, read-only devices, search algorithms, Content Management Systems, WYSIWYG editors, and digital publishers it becomes an increasingly radical act to hand-code and self-publish experimental web art and writing projects. The more proprietary, predatory, and puerile a place the web becomes, the more committed I am to using it in poetic and intransigent ways. J.R. Carpenter, March 2015.
+  </p>
 </div>
 
-<!-- weft -->
-<div class="h-thread" style="top:12vh; left:5vw; animation-duration:28s;">
-  <span>The term 'handmade' usually refers to objects made by hand or by using simple tools rather than machines.</span>
-</div>
-<div class="h-thread" style="top:19vh; left:10vw; animation-duration:30s;">
-  <span>The result may be homely — as in a child's clay ashtray — or exquisite — as in a pair of bespoke brogues.</span>
-</div>
-<div class="h-thread" style="top:26vh; left:15vw; animation-duration:32s;">
-  <span class="highlight">I evoke the term 'handmade web' to refer to web pages coded by hand rather than by software; web pages made and maintained by individuals rather than by businesses or corporations; web pages which are provisional, temporary, or one-of-a-kind; web pages which challenge conventions of reading, writing, design, ownership, privacy, security, or identity.</span>
+<!-- Weft Right-->
+<div class="h-thread-right">
+ 	 <p class= "animate-weft-right">˙ϛƖ0ᄅ ɥɔɹɐW 'ɹǝʇuǝdɹɐƆ ˙ɹ ˙ſ ˙sʎɐʍ ʇuǝƃᴉsuɐɹʇuᴉ puɐ ɔᴉʇǝod uᴉ ʇᴉ ƃuᴉsn oʇ ɯɐ I pǝʇʇᴉɯɯoɔ ǝɹoɯ ǝɥʇ 'sǝɯoɔǝq qǝʍ ǝɥʇ ǝɔɐld ɐ ǝlᴉɹǝnd puɐ 'ʎɹoʇɐpǝɹd 'ʎɹɐʇǝᴉɹdoɹd ǝɹoɯ ǝɥ┴ ˙sʇɔǝɾoɹd ƃuᴉʇᴉɹʍ puɐ ʇɹɐ qǝʍ lɐʇuǝɯᴉɹǝdxǝ ɥsᴉlqnd-ɟlǝs puɐ ǝpoɔ-puɐɥ oʇ ʇɔɐ lɐɔᴉpɐɹ ʎlƃuᴉsɐǝɹɔuᴉ uɐ sǝɯoɔǝq ʇᴉ sɹǝɥsᴉlqnd lɐʇᴉƃᴉp puɐ 'sɹoʇᴉpǝ פ⅄MIS⅄M 'sɯǝʇsʎS ʇuǝɯǝƃɐuɐW ʇuǝʇuoƆ 'sɯɥʇᴉɹoƃlɐ ɥɔɹɐǝs 'sǝɔᴉʌǝp ʎluo-pɐǝɹ 'suoᴉʇɐɔᴉlddɐ ʎɹɐʇǝᴉɹdoɹd 'suoᴉʇɐɹodɹoɔ lɐuoᴉʇɐuᴉʇlnɯ ɟo qǝʍ pǝsᴉlɐᴉɔɹǝɯɯoɔ ʎlɥƃᴉɥ s,ʎɐpoʇ uI˙slɐᴉɹǝʇɐɯ ʍǝu ɟo ƃuᴉʇɟɐɹɔpuɐɥ ǝɥʇ uᴉ looʇ ɐ sɐ pǝsn ǝq ʎlᴉsɐǝ ʇouuɐɔ ʇnq 'sɹǝɥʇo ʎq pǝʇɐǝɹɔ slɐᴉɹǝʇɐɯ oʇ ssǝɔɔɐ ɥʇᴉʍ sɹǝɯnsuoɔ sǝpᴉʌoɹd pɐԀᴉ ǝɥ┴ ˙ǝɔɹnos ǝƃɐd ǝɥʇ ƃuᴉʍǝᴉʌ ɟo uoᴉʇdo ǝɥʇ ǝʌɐɥ ʇou op sɹǝpɐǝɹ 'ǝɔᴉʌǝp ɹɐlᴉɯᴉs ɹo 'pɐԀᴉ 'ǝuoɥԀᴉ uɐ uo qǝʍ ǝɥʇ ƃuᴉpɐǝɹ ˙(ϛƖ) ,,sʞɹoʍ ʇᴉ ʍoɥ ʍouʞ ʇ’uɐɔ sɹǝsn ǝsnɐɔǝq sʞɹoʍ pɐԀᴉ ǝɥ┴,, :sǝnƃɹɐ uosɹǝɯƎ ᴉɹo˥ '(ㄣƖ0ᄅ) <a href="https://theliteraryplatform.com/news/2014/08/from-the-digital-to-the-bookbound/">punoqʞooq ǝɥʇ oʇ lɐʇᴉƃᴉp ǝɥʇ ɯoɹℲ :sǝɔɐɟɹǝʇuI ƃuᴉʇᴉɹM</a> ƃuᴉpɐǝɹ uI ˙qǝʍ ǝpɐɯpuɐɥ ǝɥʇ ɯoɹɟ sn pǝɔuɐʇsᴉp ǝʌɐɥ sǝɔᴉʌǝp plǝɥpuɐɥ 'ʎllɐɔᴉuoɹI ˙ǝɔuɐʇsᴉp lɐɔᴉsʎɥd 'lɐnʇɔɐ uɐ oʇuᴉ pǝɯɹoɟsuɐɹʇ sᴉ ʍopuᴉʍ ɹǝsʍoɹq ǝɥʇ ɟo ǝɔɐds lɐnʇɹᴉʌ ǝɥʇ ʎpoq ǝɥʇ ɟo ɹnoqɐl ǝɥʇ ɥƃnoɹɥ┴ ˙ʞɹoʍ oʇ ǝpɐɯ sᴉ puɐɥ ǝɥ┴ ˙lloɹɔs puɐ lloɹɔs ǝʍ ʇɐɥʇ ɹǝʇɟɐ - ɹǝʌuǝp 'ǝʌɐɹƃ s’ɹǝɥʇɐɟpuɐɹƃ ʎɯ - ʎʇᴉƆ ɥƃᴉH ǝlᴉW ǝɥ┴ 'ɹǝʌuǝp - uǝǝɹɔs ǝɥʇ ɟo doʇ ǝɥʇ ʇɐ ɹɐǝddɐ sǝᴉɹʇuǝ ʍǝɟ ∀ (800ᄅ) <a href="https://www.onemilescroll.com/">lloɹɔS ǝlᴉW ǝuO ǝɥ┴</a> s,ʞɔoʇɐƎ lǝᴉuɐp uᴉ puɐɥ ǝsnoɯ ǝɥʇ ʎq ʇno pǝᴉɹɹɐɔ ɹnoqɐl lɐnuɐɯ ǝɥʇ ɹǝpᴉsuoƆ ˙ǝɹᴉsǝp puɐ 'ǝɔuǝpɐɔǝp 'uoᴉʇdɯnsuoɔ 'pooɟ uo sɯsʎxoɹɐd ɔᴉʇǝod 'suoᴉʇɐɯᴉxoɹddɐ ǝsɹǝʌ ƃuᴉʍǝds ʇxǝʇ pǝʇɐɹǝuǝƃ-ɹǝʇndɯoɔ ɟo ʇɔɐɹʇ ƃuᴉpuǝ-ɹǝʌǝu ɐ sᴉ <a href="https://luckysoap.com/generations/gorge.html">ǝƃɹoפ</a>˙ℲpԀ ɐ sɐ ǝlqɐlᴉɐʌɐ ʎluo ʍou sᴉ 'ǝʌǝᴉlǝq I 'ɥɔᴉɥʍ '(0Ɩ0ᄅ) <a href="https://luckysoap.com/generations/generations.html">[S]NOI┴∀ɹƎNƎפ</a> ʞooq ʇuᴉɹd ssǝɹd llɐɯs ʎɹǝʌ ʎɯ uᴉ pǝɥsᴉlqnd ǝɹǝʍ '(0Ɩ0ᄅ) <a href="https://luckysoap.com/generations/gorge.html">ǝƃɹoפ </a> 'uoᴉʇɐɹǝʇᴉ ʇsɹᴉɟ ǝɥʇ ɯoɹɟ ǝpoɔ ǝɔɹnos puɐ ʇndʇno ɟo sʇdɹǝɔxǝ 'slɐᴉɹǝʇɐɯ ʇuᴉɹd lɐɹǝɯǝɥdǝ puɐ qǝʍ ǝpɐɯpuɐɥ ǝɥʇ uǝǝʍʇǝq uoᴉʇɐlǝɹ ǝsolɔ ǝɥʇ oʇ ɹǝɥʇɹnℲ ˙sǝɯᴉʇ ǝǝɹɥʇ <a href="https://nickm.com/poems/taroko_gorge.html">ǝƃɹoפ oʞoɹɐ┴</a> uǝʇʇᴉɹʍǝɹ ǝʌɐɥ I ˙ʇxǝʇ pǝʇɐɹǝuǝƃ-ɹǝʇndɯoɔ ɐ ,ƃuᴉʞɐɯ, ǝɔuǝᴉɹǝdxǝ ʇsɹᴉɟ ɹᴉǝɥʇ sɐʍ sᴉɥʇ 'ʎuɐɯ ɹoℲ ˙(800ᄅ) <a href="https://nickm.com/poems/taroko_gorge.html">ǝƃɹoפ oʞoɹɐ┴</a> s’ʇɹoɟʇuoW ʞɔᴉN ɟo ǝpoɔ ǝɔɹnos ǝɥʇ uǝʇʇᴉɹʍ-ǝɹ ǝʌɐɥ sɹǝpɐǝɹ ɟo suǝzop ˙ʇᴉ sǝxǝpuᴉ ǝlƃooפ ʇuǝɯoɯ ǝɥʇ sʇɔnɹʇsǝp-ɟlǝs ɥɔᴉɥʍ ǝʇᴉsqǝʍ ɐ ǝʇɐǝɹɔ uɐɔ ooʇ noʎ os '<a href="https://github.com/mroth/unindexed">qnHʇᴉפ uo ǝpoɔ ǝɔɹnos</a> ǝɥʇ pǝɹɐɥs ǝɔuᴉs sɐɥ ƃɹǝqɥʇoɹ ˙pǝʇǝlǝp ʎlʇuǝuɐɯɹǝd sɐʍ ʇᴉ ʇuᴉod ɥɔᴉɥʍ ʇɐ 'pǝxǝpuᴉ ƃuᴉǝq ǝɹoɟǝq sʎɐp ᄅᄅ ɹoɟ pǝʌᴉʌɹns ʇI ˙ɟlǝsʇᴉ ɹoɟ ǝlƃooפ pǝɥɔɹɐǝs ʎlsnonuᴉʇuoɔ ɥɔᴉɥʍ <a href="https://github.com/mroth/unindexed">pǝxǝpuᴉu∩</a> pǝllɐɔ ǝʇᴉsqǝʍ ɐ pǝʇɐǝɹɔ ƃɹǝqɥʇoɹ ʍǝɥʇʇɐW 'ϛƖ0ᄅ ʎɹɐnɹqǝℲ uI ˙sɹǝʇᴉɹʍ ǝɯoɔǝq sɹǝpɐǝɹ 'ɹǝuuɐɯ sᴉɥʇ uI ˙ǝpoɔ ǝɔɹnos ǝɥʇ ƃuᴉʇᴉɹʍ-ǝɹ puɐ 'ƃuᴉʇsɐd 'ƃuᴉʎdoɔ 'ǝɔɹnoS ǝƃɐԀ ʍǝᴉΛ ƃuᴉʇɔǝlǝs 'ǝƃɐd ʎuɐ uo ƃuᴉʞɔᴉlɔ-ʇɥƃᴉɹ ɟo uoᴉʇdo ǝɥʇ pɐɥ ǝʌɐɥ sɹǝpɐǝɹ ˙sɹǝʇndɯoɔ doʇdɐl ɹo doʇʞsǝp uo pɐǝɹ uǝǝq ǝʌɐɥ sǝƃɐd qǝʍ ʎɹoʇsᴉɥ sʇᴉ ɟo ʇsoɯ ɹoℲ ˙looɔ ɹǝƃuol ou sᴉ uƃᴉsǝp ǝʇɐp-ɟo-ʇno lᴉʇun sǝʇɐldɯǝʇ ǝʇᴉsqǝʍ ʎɯ ƃuᴉʇɐpdn ɟɟo ʇnd llɐɥs I ,,˙966Ɩ uᴉ ǝpɐɯ sǝʇɐldɯǝʇ ɯoɹɟ 'ʇᴉpǝqq uᴉ 0˙Ɩ lɯʇɥ uᴉ pǝpoɔ-puɐɥ llᴉʇs sᴉ ǝʇᴉs uɯɐp ǝloɥʍ ǝɥʇ,, ʇɐɥʇ <a href="https://x.com/ubuweb/status/545074372093165568">ɹǝʇʇᴉʍ┴ uo pǝʇsɐoq</a> ɟo ɹǝpunoɟ ǝɥʇ 'ㄣƖ0ᄅ ɹǝqɯǝɔǝp 9Ɩ uO ,,˙sʇɹɐ ɹǝpᴉsʇno puɐ 'sɔᴉʇǝodouɥʇǝ 'ǝpɹɐƃ-ʇuɐʌɐ ǝɥʇ ɟo suᴉɐɹʇs llɐ oʇ pǝʇɐɔᴉpǝp ǝɔɹnosǝɹ ʇuǝpuǝdǝpuᴉ,, uɐ 'ǝʇᴉs <a href="https://www.ubuweb.com/">qǝM nq∩</a> ǝʌᴉssɐɯ ǝɥʇ ɟo sǝʌᴉʇɔǝɾqo pǝʇɐʇs puɐ ǝpoɔ ǝɔɹnos uᴉ ʇsᴉsɹǝd sɔᴉʇǝɥʇsǝɐ 0˙Ɩ qǝM ˙ㄥ66Ɩ uᴉ ǝʇᴉSǝɯoH uᴉ pǝʇɐǝɹɔ I ǝʇɐldɯǝʇ ɐ uo pǝsɐq sᴉ 'sllǝɔ ǝlqɐʇ ɥʇpᴉʍ-pǝxᴉɟ sǝsn ɥɔᴉɥʍ 'ǝƃɐd sᴉɥʇ ƃuᴉpnlɔuᴉ '<a href="https://luckysoap.com/">ǝʇᴉsqǝʍ uʍo ʎW</a> ˙pǝɹɐǝddɐsᴉp ɹǝʌǝu ǝʌɐɥ sɔᴉʇǝɥʇsǝɐ 0˙Ɩ qǝM 'ʇǝuɹǝʇuᴉ ǝɥʇ ɟo sɹǝuɹoɔ ɹǝɥʇo uI <a href="http://tilde.club/~willy/">/ʎllᴉʍ~/qnlɔ˙ǝplᴉʇ//:dʇʇɥ</a> <a href="http://tilde.club/~bwalker/">/ɹǝʞןɐʍq~/qnןɔ˙ǝpןıʇ//:dʇʇɥ</a> <a href="http://tilde.club/~nickc/">/ɔʞɔıu~/qnןɔ˙ǝpןıʇ//:dʇʇɥ</a> ˙ʞuɐlq uᴉɐɯǝɹ sƎƃɐd ʎuɐW ˙ʎdnɔɔo oʇ ʎɹo Trafford dᴉɥ ɐ uɐɥʇ ǝɹoɯ ǝlʇʇᴉl sɐ pƎʌɹƎs sɐɥ q∩˥Ɔ˙Ǝp˥I┴ 'ɹƎʌƎʍoɥ sɹƎɥʇo ʎuɐɯ ɹoℲ ˙uoᴉʇɐllɐʇsuᴉ ɹƎsʍoɹq qɐʇ-ㄣ ɐ - 08ㄣx0ㄣ9 ʞɹoʍ ʇɹɐ ʇƎu ʍƎu ɐ ʍƎᴉʌ o tactical sɹƎsn sƎ tattoI uI ˙ʞuɐlq uᴉɐɯǝɹ sǝƃɐd ʎuɐW ˙ʎdnɔɔo oʇ ʎɹoʇᴉɹɹǝʇ dᴉɥ ɐ uɐɥʇ ǝɹoɯ ǝlʇʇᴉl sɐ pǝʌɹǝs sɐɥ q∩˥Ɔ˙Ǝp˥I┴ 'ɹǝʌǝʍoɥ sɹǝɥʇo ʎuɐɯ ɹoℲ ˙uoᴉʇɐllɐʇsuᴉ ɹǝsʍoɹq qɐʇ-ㄣ ɐ - <a href="https://tilde.club/~olialia/">08ㄣx0ㄣ9</a> ʞɹoʍ ʇɹɐ ʇǝu ʍǝu ɐ ʍǝᴉʌ oʇ sɹǝsn sǝʇᴉʌuᴉ ɐuᴉlɐᴉ˥ ɐᴉlO 'ǝƃɐd ɹǝɥ uo 'ǝldɯɐxǝ ɹoℲ ˙ʇxǝʇuoɔ ʎɹɐɹodɯǝʇuoɔ ɐ uᴉ sɔᴉʇǝɥʇsǝɐ qǝʍ ɹnǝʇɐɯɐ ƃuᴉʇᴉsᴉʌǝɹ ɹoɟ ɯɹoɟʇɐld ɐ sɐ sǝʌɹǝs <a href="https://tilde.club/">q∩˥Ɔ˙Ǝp˥I┴</a> 'ǝɯos ɹoℲ ˙ɹǝʇndɯoɔ xᴉun ǝlƃuᴉs ɐ uo sɹǝsn ɟo ʎʇᴉunɯɯoɔ llɐɯs ɐ sʇsoɥ ɥɔᴉɥʍ 'q∩˥Ɔ˙Ǝp˥I┴ ʞɹoʍʇǝu lɐᴉɔos-ᴉʇuɐ ǝɥʇ ʎq pǝɔɐɹqɯǝ uǝǝq ǝʌɐɥ s066Ɩ-pᴉɯ ǝɥʇ ɟo sǝɔᴉʇɔɐɹd puɐ sɔᴉʇǝɥʇsǝɐ ⅄Ip ǝɥ┴ ˙˙˙ɹǝllɐɯs sɐʍ ƃuᴉɥʇʎɹǝʌǝ ǝɹǝɥʍ 'qǝʍ ʎlɹɐǝ ǝɥʇ ɟo ǝɹnʇɐu ⅄Ip 'ʇᴉuʞ-ǝsolɔ ǝɥʇ ɹoɟ ɔᴉƃlɐʇsou ǝɹ,ǝM …ǝʇɐɯᴉʇuᴉ ǝɹoɯ puɐ 'ɹǝɟɐs 'ɹǝʇǝᴉnb sɐʍ ʇǝuɹǝʇuᴉ ǝɥʇ uǝɥʍ ǝɯᴉʇ ɐ oʇ uɹnʇǝɹ uǝppns ɐ pǝɹᴉdsuᴉ sɐɥ ɥʇᴉʍ lɐǝp oʇ ǝʌɐɥ ǝʍ ǝsᴉou ɟo lǝʌǝl ʇuɐʇsuoɔ ǝɥʇ puɐ sʞɹoʍʇǝu lɐᴉɔos ɯɐǝɹʇsuᴉɐɯ s,ʎɐpoʇ ɟo ǝzᴉs ƃuᴉɯooq ǝɥ┴ :pǝʌɹǝsqo ɐʞʎɐɥƆ ǝlʎʞ ɹoɥʇnɐ sʇI ˙<a href="https://gizmodo.com/the-great-web-1-0-revival-1651487835">lɐʌᴉʌǝɹ 0˙Ɩ qǝM ʇɐǝɹפ ǝɥ┴</a> ƃuᴉplɐɹǝɥ ǝlɔᴉʇɹɐ uɐ pǝɥsᴉlqnd OpOWZIפ lɐuɹnoɾ ǝuᴉluo ǝɥʇ ㄣƖ0ᄅ ɹǝqoʇɔO uI ,,˙sǝʌloʌǝ ʇǝuɹǝʇuᴉ ǝɥʇ ʍoɥ uo sʇɔǝɟɟǝ punoɟoɹd ǝʌɐɥ llᴉʍ ǝuᴉluo ǝɯoɔ oʇ ǝldoǝd uoᴉllᴉq ʇxǝu ǝɥʇ ɟo sɹoᴉʌɐɥǝq puɐ suoᴉʇɐʇɔǝdxǝ ǝɥ┴ ˙sɔᴉʇuɐɯǝs ɟo ɹǝʇʇɐɯ ɐ uɐɥʇ ǝɹoɯ sᴉ sᴉɥ┴,, :sǝʇɐʇs ǝlɔᴉʇɹɐ ǝɥʇ s∀ ˙<a href="https://qz.com/333313/milliions-of-facebook-users-have-no-idea-theyre-using-the-internet">ʇǝuɹǝʇuᴉ ǝɥʇ ƃuᴉsn ǝɹ’ʎǝɥʇ ɐǝpᴉ ou ǝʌɐɥ sɹǝsn ʞooqǝɔɐℲ ɟo suoᴉllᴉW</a> :ǝuᴉlpɐǝɥ ǝʌᴉʇɐɔoʌoɹd ǝɥʇ ɥʇᴉʍ ǝlɔᴉʇɹɐ uɐ pǝɥsᴉlqnd Z┴ɹ∀∩Q lɐuɹnoɾ ǝuᴉluo ǝɥʇ ϛƖ0ᄅ ʎɹɐnɹqǝℲ uI ,,˙ʎʇᴉʇuǝpᴉ ǝuᴉluo ɹᴉǝɥʇ ʇsoɥ oʇ sǝʇᴉs ƃᴉq ʍǝɟ ɐ uo ʇuǝpuǝdǝp ƃuᴉǝq ɟo pɐǝʇsuᴉ 'sǝʇᴉsqǝʍ uʍo ɹᴉǝɥʇ ƃuᴉʌɐɥ ʎq sǝᴉʇᴉʇuǝpᴉ uʍo ɹᴉǝɥʇ uʍo ʇɥƃᴉɯ ǝldoǝd ɹɐlnƃǝɹ ʇɐɥʇ uoᴉʇɐʇɔǝdxǝ pɐoɹq ɐ sɐʍ ǝɹǝɥʇ 'qǝʍ lɐᴉɔos ǝɥʇ ɟo sʎɐp ʎlɹɐǝ ǝɥʇ uI,, :sǝʇᴉɹʍ ɥsɐp lᴉu∀ '(ᄅƖ0ᄅ) <a href="https://dashes.com/2012/12/13/the-web-we-lost/">ʇso˥ ǝM qǝM ǝɥ┴</a> uI ˙ƃuᴉʞɐɯ ǝɥʇ uᴉ qǝʍ ɐ 'ssǝɹƃoɹd uᴉ qǝʍ ɐ 'sɐʍ ǝɔuo ʇᴉ sɐ qǝʍ ɐ oʇ ƃuᴉʇuᴉod qǝʍ ƃuᴉʌᴉl ɐ ɟo dɐɯ ɐ uo sʇsoduƃᴉs 'ɹǝɥʇɐɹ ʇnq qǝʍ pɐǝp ɐ ɟo sʇɔɐɟᴉʇɹɐ ʇou ǝɹɐ ǝsǝɥ┴ ˙ʎɐssǝ sᴉɥʇ uᴉ sǝɹnʇɐǝɟ ǝɥʇ ɟo ʎuɐɯ ʇɹoddns ʇou llᴉʍ 9 ǝdɐɔsʇǝN ˙ǝdɐɔsʇǝN ㄣ lǝʌǝ˥ puɐ ɹǝɹoldxƎ ʇǝuɹǝʇuI ʇɟosoɹɔᴉW ϛ puɐ ㄣ lǝʌǝ˥ uo ʎluo ǝlqɐʍǝᴉʌ sᴉ ʇᴉ ʇɐɥʇ suɹɐʍ ɟlǝsʇᴉ ǝɔǝᴉd ǝɥʇ 'ʎlƃuᴉʇʇᴉℲ ,,˙sɹǝuʍo ǝɥʇ ʎq ǝlqɐǝƃɐuɐɯ sǝɯᴉʇǝɯos ʎluo 'sǝᴉʇᴉʇuǝ pǝzᴉlɐnpᴉʌᴉpuᴉ 'ɔᴉʇɐɹɔuʎsoᴉpᴉ ǝɯoɔǝq ǝʌɐɥ sɹǝʇndɯoɔ lɐuosɹǝd ɹno ɟo ɥɔɐǝ ɥɔᴉɥʍ uᴉ sʎɐʍ ǝɥʇ sǝɹoldxǝ,, (Ɩ00ᄅ) <a href="http://tracearchive.ntu.ac.uk/frame5/coverley/index.html">ʎʇᴉxǝldɯoƆ ɟo uoᴉʇɐzᴉlɐuosɹǝԀ ǝɥ┴</a> s’ʎǝlɹǝʌoƆ ˙p˙W 'ǝldɯɐxǝ ɹoℲ ˙sn ʇou ǝɹɐ oɥʍ sɹǝpɐǝɹ oʇ pǝssǝɹppɐ 'sɐɹǝ ɹǝᴉlɹɐǝ ɯoɹɟ pǝnssᴉ 'punoqɐ sƃuᴉuɹɐM ˙ʎllɐɔᴉʇɐɯoʇnɐ ʎɐld sǝlᴉɟ punoS ˙sǝƃɐɯᴉ ƃuᴉssᴉɯ puɐ 'sʞuᴉl pɐǝp 'sɹoɹɹǝ ǝƃɐd lɐuoᴉsɐɔɔo ɥʇᴉʍ ǝlƃuᴉɯ ʇsɐd sɹǝsʍoɹq ɟo sʇsoɥפ ˙<a href="http://tracearchive.ntu.ac.uk/frame5/">uǝǝɹɔs ǝɥʇ ɟo pɹᴉɥʇ ɐ uɐɥʇ ssǝl</a> ǝʞɐʇ ʍou suoᴉʇnlosǝɹ ɹǝʍol ɹoɟ pǝsᴉɯᴉʇdo sǝƃɐԀ ˙ɥʇɐǝuǝq suoᴉsɹǝʌ ɹǝᴉlɹɐǝ ƃuᴉlɐǝʌǝɹ 'ɹǝdɐdllɐʍ ǝʞᴉl lǝǝd puɐ dɐlɹǝʌo <a href="http://tracearchive.ntu.ac.uk/cyberfest/index.htm">sɔᴉʇǝɥʇsǝɐ uƃᴉsǝp-qǝʍ pǝʇɐp</a> ɟo ɹǝʎɐl uodn ɹǝʎɐ˥ ˙xopɐɹɐd lɐɹodɯǝʇ ɐ ɥʇᴉʍ pǝʇuoɹɟuoɔ ǝɹɐ ǝʍ sɹǝsʍoɹq uɹǝpoɯ uᴉ sǝƃɐd qǝʍ plo ƃuᴉʍǝᴉʌ uǝɥʍ 'ʎlɹɐlᴉɯᴉS ,,˙ǝɔuǝsǝɹd lɐuoᴉʇɐɯɹoɟuᴉ puɐ lɐnsuǝs sǝʇɐɹǝuǝƃ ʎlǝʌᴉʇɔɐ ʇnq ǝɹoɯʎuɐ ʇɔǝɾqo lɐɔᴉɹoʇsᴉɥ ɐ ʇou sᴉ ʇᴉ :snʇɐʇs sʇᴉ sǝƃuɐɥɔ ʇᴉ 'ʇuǝsǝɹd ǝɥʇ ɟo slǝuuɐɥɔ ʇsɐɔpɐoɹq ʎɐld oʇ pǝʇɐʌᴉʇɔɐǝɹ sᴉ uoᴉʇɔǝlloɔ ɯnǝsnɯ ɐ ɯoɹɟ oᴉpɐɹ ɐ ɟI,, :sǝʌɹǝsqo ʇsuɹƎ ƃuɐƃɟloM (ƖƖ0ᄅ) ,,ɐᴉpǝW ɟo ǝʌᴉʇɐɹɹɐN puɐ ʎɹoʇsᴉH snsɹǝʌ ǝuᴉɥɔɐW puɐ poɥʇǝW :ʎƃoloǝɐɥɔɹ∀ ɐᴉpǝW,, uI ˙ǝƃuɐɥɔ oʇ ǝnuᴉʇuoɔ ɯǝɥʇ ʍǝᴉʌ ǝʍ ɥɔᴉɥʍ ɥƃnoɹɥʇ sǝɯɐɹɟ ǝɥʇ 'pᴉɐs ʇɐɥ┴ ˙pǝʇɐǝɹɔ ǝɹǝʍ ʎǝɥʇ ɥɔᴉɥʍ uᴉɥʇᴉʍ ɯnᴉpǝɯ ǝɥʇ uᴉ ʇsᴉxǝ oʇ ǝnuᴉʇuoɔ ǝʌᴉɥɔɹɐ ǝuᴉluo sᴉɥʇ uᴉ pǝuᴉɐʇuoɔ sǝƃɐd qǝʍ ǝpɐɯpuɐɥ ǝɥʇ — ɯooɹʞɹɐp ɐ uᴉ pǝdolǝʌǝp sɥdɐɹƃoʇoɥd ɹo 'ǝldɯɐxǝ ɹoɟ 'ʎɹǝʇsɐuoɯ ɐ uᴉ pǝʇɐuᴉɯnllᴉ sʇdᴉɹɔsnuɐɯ — ǝɹǝɥʍǝslǝ pǝʇɐǝɹɔ sʇɔɐɟᴉʇɹɐ uᴉɐʇuoɔ ʎllɐɹǝuǝƃ sǝᴉɹɐɹqᴉl ɹo sɯnǝsnɯ uᴉ plǝɥ sǝʌᴉɥɔɹɐ sɐǝɹǝɥM ˙sʇuǝʇuoɔ sʇᴉ ɟo uoᴉʇɐuᴉɯǝssᴉp puɐ uoᴉʇɐǝɹɔ ǝɥʇ ɟo ʇxǝʇuoɔ ǝɥʇ sʇɔǝlɟǝɹ ʇᴉ ɥɔnɯ ʍoɥ sᴉ ǝɹʇuǝƆ ƃuᴉʇᴉɹM ǝuᴉluO ǝɔ∀ɹʇ ǝɥʇ ɟo <a href="http://tracearchive.ntu.ac.uk/index.asp">ǝʌᴉɥɔɹɐ ǝuᴉluo</a> ǝɥʇ ʇnoqɐ sƃuᴉɥʇ ƃuᴉʇsǝɹǝʇuᴉ ʎuɐɯ ǝɥʇ ɟo ǝuO (ㄣƖ ǝƃɐd ' <a href="http://tracearchive.ntu.ac.uk/traces/traces.pdf">ǝɔ∀ɹʇ ʇɐ uoᴉʇɐʌouuI ɔᴉʇsᴉʇɹ∀ ɟo sɹɐǝ⅄ uǝ┴ ɟo uoᴉʇɐɹoɯǝɯɯoƆ ∀ :sǝɔ∀ɹʇ</a> ℲpԀ) ˙ʞooq s’ʇsᴉʇɹɐ uɐ ɟo sǝƃɐd snoᴉɹɐɟᴉʇlnɯ ǝɥʇ oʇ pǝɹɐdɯoɔ ǝq ʎlᴉsɐǝ uɐɔ ǝʌᴉɥɔɹ∀ ǝɔ∀ɹʇ ǝɥʇ uᴉ ɐᴉpǝɯɹǝdʎɥ puɐ sʇxǝʇɹǝdʎɥ ǝʌᴉʇɐǝɹɔ ǝɥ┴ …ƃuᴉʇᴉɹʍ uᴉ ɐᴉpǝɯ pǝxᴉɯ ɟo ǝsn ǝɥʇ ʇnoqɐ suoᴉssnɔsᴉp ʎlǝʌᴉl uᴉɐʇuoɔ sƃolʇɐɥɔ ʎlɹɐǝ ǝɯos puɐ 'sdɯɐɔ ɥʇoq pǝɔɐɹqɯǝ ʎʇᴉunɯɯoɔ ǝɔ∀ɹʇ ǝɥ┴ :pǝʇɐʇs sᴉ ʇᴉ ɥɔᴉɥʍ uᴉ 'ʇǝlʞooq ʇuᴉɹd ɐ oslɐ sɐʍ ʇndʇno ʇsɐl s’ǝɔ∀ɹʇ 'ʎlƃuᴉʇʇᴉℲ ˙sǝuᴉz puɐ slɐuɹnoɾ ƃuᴉʇnqᴉɹʇsᴉp sǝʇᴉsqǝʍ oʇ sʞuᴉl pǝuᴉɐʇuoɔ ɥɔᴉɥʍ <a href="http://tracearchive.ntu.ac.uk/writersforthefuture/1995/">ʇǝlʞooq pǝᴉdoɔoʇoɥd pǝssǝɔoɹd-pɹoʍ</a> ɐ sɐʍ ʇndʇno ʇsɹᴉɟ s’ǝɔ∀ɹʇ ˙plɹoʍ ǝɥʇ uᴉ sǝᴉʇᴉunɯɯoɔ ƃuᴉʇᴉɹʍ ǝuᴉluo lɐᴉʇuǝnlɟuᴉ ʇsoɯ ǝɥʇ ɟo ǝuo oʇuᴉ pǝʌloʌǝ ǝɔ∀ɹʇ ǝpɐɔǝp ʇxǝu ǝɥʇ ɹǝʌO ˙ϛ66Ɩ uᴉ ʎʇᴉsɹǝʌᴉu∩ ʇuǝɹ┴ ɯɐɥƃuᴉʇʇoN ʇɐ pǝpunoɟ <a href="http://tracearchive.ntu.ac.uk/index.asp">ǝɹʇuǝƆ ƃuᴉʇᴉɹM ǝuᴉluO ǝɔ∀ɹʇ</a> ǝɥʇ ɟo ʇndʇno ʎlɹɐǝ ǝɥʇ uᴉ ʇuǝpᴉʌǝ sᴉ sᴉɥ┴ ˙dᴉɥsuoᴉʇɐlǝɹ ɔᴉʇoᴉqɯʎs ǝɹoɯ ɐ pǝʎoɾuǝ lɐʇᴉƃᴉp puɐ ʇuᴉɹd uǝɥʍ ǝɯᴉʇ ɐ ʇɐ pǝƃɹǝɯǝ qǝʍ ǝpɐɯpuɐɥ ǝɥ┴ ˙sʞɹoʍ llᴉʇs ʇᴉ puɐ ǝuᴉluo llᴉʇs sᴉ 'puɐɥ ɹǝɥʇo ǝɥʇ uo 'ǝʇᴉsqǝʍ ǝpɐɯpuɐɥ ǝɥ┴ ˙ssǝɔɔɐ ɹǝƃuol ou uɐɔ I ɥɔᴉɥʍ ɟo sʇuǝʇuoɔ ǝɥʇ ʇnq 'uʍo llᴉʇs I ɥɔᴉɥʍ ǝƃpᴉɹʇɹɐɔ ʇsǝnQʎS qW ㄣㄣ ɐ uo pǝɹoʇs sᴉ ǝlᴉɟ ssǝɹdxƎʞɹɐnQ ǝɥ┴ ˙ʎdoɔ ǝuo ʎluo 'ʞɹoʍ-ʞooq ǝɥʇ ɟO ˙suᴉɐɯǝɹ ǝɔuǝpᴉʌǝ lɐɔᴉsʎɥd ou 'uoᴉʇɐllɐʇsuᴉ ǝɥʇ ɟO ˙punoɹ puɐ punoɹ pǝlɔɹᴉɔ ʎɹoʇs ǝɥʇ ;ʇsɹᴉɟ ǝɥʇ oʇ pǝʞuᴉl ǝƃɐd ʇsɐl ǝɥʇ 'uoᴉsɹǝʌ qǝʍ ǝɥʇ uI ˙ʞɹoʍ sʞooq ʎɐʍ ǝɥʇ s’ʇɐɥʇ ǝsnɐɔǝq ƃuᴉpɐǝɹ pǝddoʇs ʎǝɥʇ puǝ ǝɥʇ oʇ ʇoƃ ǝldoǝd uǝɥʍ ʇnq ʎɹoʇs ɹɐlnɔɹᴉɔ ɐ llǝʇ oʇ ʇuɐǝɯ sɐʍ ɥɔᴉɥʍ ʞɹoʍ-ʞooq llɐɯs ɐ pǝʇɐǝɹɔ  I 'ʇxǝʇ sᴉɥʇ ɯoɹℲ ˙ǝɯᴉʇ ǝɥʇ ʇɐ uo pɐɥ I uoᴉʇᴉqᴉɥxǝ ʇɹɐ uoᴉʇɐllɐʇsuᴉ uɐ ɯoɹɟ pǝʌloʌǝ ʇxǝʇ ǝɥ┴ ˙ƃuᴉʞɐɯ-ʞooq puɐ ʇɹɐ ǝuᴉɟ ɟo sǝɔᴉʇɔɐɹd lɐᴉɹǝʇɐɯ ǝɥʇ ɯoɹɟ ǝɯɐɔ <a href="https://luckysoap.com/butterflies/parasite.html">sƃuᴉɥ┴ ƃuᴉʎlℲ ⅋ sǝɥsᴉℲ</a> ɹoɟ snʇǝdɯᴉ ǝɥ┴ ˙ϛ66Ɩ uᴉ ʞɹoʍ pǝsɐq-qǝʍ ʇsɹᴉɟ ʎɯ ǝpɐɯ I ˙<a href="https://blog.geocities.institute/about">ʇuǝɹɹo┴ sǝᴉʇᴉɔoǝפ ǝɥʇ ɥƃnoɹɥʇ ƃuᴉƃƃᴉp :ǝƃ∀ ǝʇʎqolᴉʞ ɟo ǝʇʎqɐɹǝ┴ ǝuO</a> :ǝǝs 'qǝʍ ɹnǝʇɐɯɐ ǝɥʇ uo ɥɔɹɐǝsǝɹ ʇuǝllǝɔxǝ s,pǝᴉɥɔsuǝdsƎ uɐƃɐɹp puɐ ɐuᴉlɐᴉ˥ ɐᴉlO uo uoᴉʇɐɯɹoɟuᴉ ǝɹoɯ ɹoℲ ˙sʇɹǝdxǝ ʎʇᴉlᴉqɐsn ʎq pǝuƃᴉsǝp sǝuᴉlǝpᴉnƃ puɐ slooʇ ƃuᴉɹoɥʇnɐ lɐuoᴉssǝɟoɹd 'suoᴉʇᴉqɯɐ ɯoɔ˙ʇop ʎq ʎɐʍɐ pǝɥsɐʍ ǝq oʇ uoos sɹnǝʇɐɯɐ ɟo qǝʍ ɐ sɐʍ ʇᴉ ˙˙˙ɹǝʇndɯoɔ lnɟɹǝʍod ǝɹoɯ ɐ puɐ uoᴉʇɔǝuuoɔ ɹǝʇsɐɟ ɐ ɹoɟ ǝdoɥ ɟo llnɟ 'ʍoɹɹoɯoʇ ɟo ǝƃpǝ ǝɥʇ uo ʇlᴉnq ǝɹǝʍ sǝƃɐԀ ˙sʞuᴉl lɐuosɹǝd puɐ suoᴉʇɔǝuuoɔ uǝppns ɟo qǝʍ ɐ sɐʍ ʇI ˙uoᴉʇɔnɹʇsuoɔ ɹǝpun puɐ ʍols 'lɐuosɹǝd 'ɥɔᴉɹ 'ʇɥƃᴉɹq :sɐ s066Ɩ-pᴉɯ ǝɥʇ ɟo qǝʍ ǝɥʇ sǝqᴉɹɔsǝp ɐuᴉlɐᴉ˥ ɐᴉlO '(ϛ00ᄅ) <a href="https://art.teleportacia.org/observation/vernacular/">qǝM ɹɐlnɔɐuɹǝΛ ∀</a> 'ʎɐssǝ ɹǝɥ uI ˙poᴉɹǝd sᴉɥʇ ɟo qǝʍ ǝɥʇ ǝuᴉɟǝp oʇ ɯɹǝʇ ʇsǝq ɹo ʎluo ǝɥʇ suɐǝɯ ou ʎq sᴉ ’ǝpɐɯpuɐH‘ ˙qǝʍ ǝʇɐɹodɹoɔ ǝɥʇ ǝɹoɟǝq puɐ qǝʍ ɔᴉɯǝpɐɔɐ ǝɥʇ ɹǝʇɟɐ poᴉɹǝd ɟǝᴉɹq ǝɥʇ uᴉ 's066Ɩ-ǝʇɐl-oʇ-pᴉɯ ǝɥʇ uᴉ pǝɥsᴉɹnolɟ sǝƃɐd qǝʍ ǝpɐɯpuɐH ˙sǝnƃoɹq ǝʞodsǝq ɟo ɹᴉɐd ɐ uᴉ sɐ — ǝʇᴉsᴉnbxǝ ɹo — ʎɐɹʇɥsɐ ʎɐlɔ s,plᴉɥɔ ɐ uᴉ sɐ — ʎlǝɯoɥ ǝq ʎɐɯ ʇlnsǝɹ ǝɥ┴ ˙sǝuᴉɥɔɐɯ uɐɥʇ ɹǝɥʇɐɹ slooʇ ǝldɯᴉs ƃuᴉsn ʎq ɹo puɐɥ ʎq ǝpɐɯ sʇɔǝɾqo oʇ sɹǝɟǝɹ ʎllɐnsn ,ǝpɐɯpuɐɥ, ɯɹǝʇ ǝɥ┴
+  </p>
 </div>
 
-<!-- warp -->
-<div class="v-thread" style="left:5vw; top:0vh; animation-duration:120s;">
-  <div>I</div><div></div><div>e</div><div>v</div><div>o</div><div>k</div><div>e</div><div></div><div>t</div><div>h</div><div>e</div><div></div><div>t</div>
-  <div>e</div><div>r</div><div>m</div><div></div><div>'</div><div>h</div><div>a</div><div>n</div><div>d</div><div>m</div><div>a</div><div>d</div><div>e</div>
-  <div></div><div>w</div><div>e</div><div>b</div><div>'</div><div>t</div><div>o</div><div></div><div>r</div><div>e</div><div>f</div><div>e</div><div>r</div>
-  <div></div><div>t</div><div>o</div><div></div><div>w</div><div>e</div><div>b</div><div></div><div>p</div><div>a</div><div>g</div><div>e</div><div>s</div><div>
-  </div><div>c</div><div>o</div><div>d</div><div>e</div><div>d</div><div></div><div>b</div><div>y</div><div></div><div>h</div><div>a</div><div>n</div><div>d</div><div>r</div><div>a</div><div>t</div><div>h</div><div>e</div><div>r</div>
-  <div></div><div>t</div><div>h</div><div>a</div><div>n</div><div></div><div>s</div><div>o</div><div>f</div><div>t</div><div>w</div><div>a</div><div>r</div><div>e</div><div>;</div><div></div><div>w</div><div>e</div><div>b</div><div></div><div>p</div><div>a</div><div>g</div><div>e</div><div>s</div><div></div><div>m</div><div>a</div><div>d</div><div>e</div>
-  <div></div><div>a</div><div>n</div><div>d</div><div></div><div>m</div><div>a</div><div>i</div><div>n</div><div>t</div><div>a</div><div>i</div><div>n</div><div>e</div><div>r</div><div>e</div><div>d</div><div></div><div><div>b</div><div>y</div><div></div><div>i</div><div>n</div><div>d</div><div>i</div><div>v</div><div>i</div><div>d</div><div>s</div><div></div><div>r</div><div>a</div><div>t</div><div>h</div><div>e</div><div>r</div><div> </div><div>t</div><div>h</div><div><div>a</div><div>n</div><div></div><div>b</div><div>u</div><div>s</div><div>i</div><div>n</div><div>e</div><div>s</div><div>s</div><div>e</div><div>s</div><div></div><div>o</div><div>r</div><div></div><div>c</div><div>o</div><div>r</div><div>p</div><div>o</div><div>r</div><div>a</div><div>t</div><div>i</div><div>o</div><div>n</div><div>s</div><div>;</div><div></div><div>w</div><div>e</div><div>b</div><div></div><div>p</div><div>a</div><div>g</div><div>e</div><div>s</div><div></div><div>w</div><div>h</div><div>i</div><div>c</div><div>h</div><div></div><div>a</div><div>r</div><div>e</div><div></div><div>p</div><div>r</div><div>o</div><div>v</div><div>i</div><div>s</div><div>i</div><div>o</div><div>n</div><div>a</div><div>l</div><div>,</div><div></div><div>t</div><div>e</div><div>m</div><div>p</div><div>o</div><div><div>r</div><div>a</div><div>r</div><div>y</div><div>,</div><div></div><div>o</div><div><div>r</div><div></div><div>o</div><div>n</div><div>e</div><div>-</div><div>o</div><div>-</div><div>a</div><div>k</div><div>in</div><div>d</div><div>;</div><div></div><div>w</div><div>e</div><div>b</div><div></div><div>c</div><div>h</div><div>a</div><div>l</div><div>l</div><div>e</div><div>n</div><div></div><div>g</div><div>e</div><div></div><div>c</div><div>o</div><div>n</div><div>v</div><div>e</div><div>n</div><div>t</div><div>i</div><div>o</div><div>n</div><div>s</div><div></div><div>o</div><div>f</div><div><div>r</div><div>e</div><div>a</div><div>d</div><div>i</div><div>n</div><div>g</div><div>,</div><div></div><div>w</div><div>r</div><div>i</div><div>t</div><div>i</div><div><div>n</div><div>g</div><div>,</div><div></div><div>d</div><div>e</div><div>s</div><div>i</div><div>g</div><div>n</div><div>,</div><div>o</div><div>w</div><div>n</div><div>,</div><div>p</div><div>r</div><div>i</div><div>v</div><div>a</div><div>c</div><div>y</div><div>,</div><div>s</div><div>e</div><div>c</div><div>u</div><div>r</div><div>i</div><div>t</div><div>y</div><div>,</div><div>o</div><div>r</div><div>i</div><div><div>d</div><div>e</div><div>n</div><div><div>t</div><div>i</div><div>t</div><div><div>y</div></div><div>.</div>
+<!-- Warp Up-->
+<div class="v-thread-up-1">
+  <p class="animate-warp-up-1">
+    I evoke the term 'handmade web' to refer to web pages coded by hand rather than by software; web pages made and maintained by individuals rather than by businesses or corporations; web pages which are provisional, temporary, or one-of-a-kind; web pages which challenge conventions of reading, writing, design, ownership, privacy, security, or identity. I evoke the term 'handmade web' in order to make a correlation between handmade web pages and handmade print materials, such as zines, pamphlets, and artists books. I evoke the term 'handmade web' in order to advocate for an ongoing active engagement with the making of web pages and of web policies. I evoke the term 'handmade web' in order to draw attention both to the manual labour involved in the composition of web pages, and the functioning of the web page itself as a 'manual', a 'handbook', a set of instructions required for a computer program to run. I evoke the term 'handmade web' in order to draw attention to the physical body. I evoke the term 'handmade web' to suggest slowness and smallness as a forms of resistance.
+  </p>
 </div>
 
-<div class="v-thread" style="left:8vw; top:2vh; animation-duration:160s;">
-  <div>I</div><div></div><div>e</div><div>v</div><div>o</div><div>k</div><div>e</div><div></div><div>t</div><div>h</div><div>e</div><div></div><div>t</div>
-  <div>e</div><div>r</div><div>m</div><div></div><div>'</div><div>h</div><div>a</div><div>n</div><div>d</div><div>m</div><div>a</div><div>d</div><div>e</div>
-  <div></div><div>w</div><div>e</div><div>b</div><div>'</div><div>i</div><div>n</div><div> </div><div>o</div><div>r</div><div>d</div><div>e</div><div>r</div><div>t</div><div>o</div><div></div><div>m</div><div>a</div><div>k</div><div>e</div><div></div><div>a</div><div>c</div><div>o</div><div>r</div><div>r</div><div>e</div><div>l</div><div>a</div><div>t</div><div>i</div><div>o</div><div>n</div><div></div>
-  <div>b</div><div>e</div><div>t</div><div>w</div><div>e</div><div>e</div><div>n</div><div></div><div>h</div><div>a</div><div>n</div><div>d</div><div>m</div><div>a</div><div>d</div><div>e</div><div></div><div>w</div><div>e</div><div>b</div><div></div><div>p</div><div>a</div><div>g</div><div>e</div><div>s</div><div></div><div>a</div><span class="highlight">n</span><span class="highlight">d</span><span class="highlight"> </span><span class="highlight">h</span><span class="highlight">a</span><span class="highlight">n</span><span class="highlight">d</span><span class="highlight">m</span><span class="highlight">a</span><span class="highlight">d</span><span class="highlight">e</span>
-  <div></div><div>w</div><div>e</div><div>b</div><div></div><div>p</div><div>a</div><div>g</div><div>e</div><div>s</div><div></div><div>h</div><div>a</div><div>n</div><div>d</div>
-  <div>m</div><div>a</div><div>d</div><div>e</div><div></div><div>h</div><div>a</div><div>n</div><div>d</div><div> </div><div>p</div><div>r</div><div>i</div><div>n</div><div>t</div><div> </div><div>m</div><div>a</div><div>t</div><div>e</div><div>r</div><div>i</div><div>a</div><div>l</div><div>s</div><span class="highlight">,</span>
-  <div></div><div>s</div><div>u</div><div>c</div><div>h</div><div></div><div>a</div><div> </div><div>z</div><div>i</div><div>n</div><div>s</div><div>,</div><div></div><div>p</div><div>a</div><div>m</div><div>p</div><div>l</div><div>e</div><div>t</div><div>s</div><div>,</div><div></div><div>a</div><div>n</div><div>d</div><div></div><div>a</div><div>r</div><div>t</div><div>i</div><div>s</div><div>t</div><div>s</div><div> </div><span class="highlight">b</span><span class="highlight">o</span><span class="highlight">o</span><span class="highlight">k</span><span class="highlight">s</span>
-
-
-<div class="v-thread" style="left:12vw; top:5vh; animation-duration:30s;">
-  <div>H</div><div>a</div><div>n</div><div>d</div><div>m</div><div>a</div><div>d</div><div>e</div>
-  <div> </div>
-  <div>w</div><div>e</div><div>b</div>
+<div class="v-thread-up-2">
+  <p class="animate-warp-up-2">
+    I evoke the term 'handmade web' to refer to web pages coded by hand rather than by software; web pages made and maintained by individuals rather than by businesses or corporations; web pages which are provisional, temporary, or one-of-a-kind; web pages which challenge conventions of reading, writing, design, ownership, privacy, security, or identity. I evoke the term 'handmade web' in order to make a correlation between handmade web pages and handmade print materials, such as zines, pamphlets, and artists books. I evoke the term 'handmade web' in order to advocate for an ongoing active engagement with the making of web pages and of web policies. I evoke the term 'handmade web' in order to draw attention both to the manual labour involved in the composition of web pages, and the functioning of the web page itself as a 'manual', a 'handbook', a set of instructions required for a computer program to run. I evoke the term 'handmade web' in order to draw attention to the physical body. I evoke the term 'handmade web' to suggest slowness and smallness as a forms of resistance.
+  </p>
 </div>
 
-<div class="v-thread" style="left:20vw; top:10vh; animation-duration:28s;">
-  <div class="highlight">I</div><div class="highlight"> </div><div class="highlight">e</div><div class="highlight">v</div><div class="highlight">o</div><div class="highlight">k</div><div class="highlight">e</div>
+<div class="v-thread-down-1">
+  <p class="animate-warp-down-1">
+    .ecnatsiser fo smrof a sa ssenllams dna ssenwols tseggus ot 'bew edamdnah' mret eht ekove I .ydob lacisyhp eht ot noitnetta ward ot redro ni 'bew edamdnah' mret eht ekove I .nur ot margorp retupmoc a rof deriuqer snoitcurtsni fo tes a ,'koobdnah' a ,'launam' a sa flesti egap bew eht fo gninoitcnuf eht dna ,segap bew fo noitisopmoc eht ni devlovni ruobal launam eht ot htob noitnetta ward ot redro ni 'bew edamdnah' mret eht ekove I .seicilop bew fo dna segap bew fo gnikam eht htiw tnemegagne evitca gniogno na rof etacovda ot redro ni 'bew edamdnah' mret eht ekove I .skoob stsitra dna ,stelhpmap ,seniz sa hcus ,slairetam tnirp edamdnah dna segap bew edamdnah neewteb noitalerroc a ekam ot redro ni 'bew edamdnah' mret eht ekove I .ytitnedi ro ,ytiruces ,ycavirp ,pihsrenwo ,ngised ,gnitirw ,gnidaer fo snoitnevnoc egnellahc hcihw segap bew ;dnik-a-fo-eno ro ,yraropmet ,lanoisivorp era hcihw segap bew ;snoitaroproc ro sessenisub yb naht rehtar slaudividni yb deniatniam dna edam segap bew ;erawtfos yb naht rehtar dnah yb dedoc segap bew ot refer ot 'bew edamdnah' mret eht ekove I
+  </p>
+</div>
+
+<div class="v-thread-down-2">
+  <p class="animate-warp-down-2">
+    .ecnatsiser fo smrof a sa ssenllams dna ssenwols tseggus ot 'bew edamdnah' mret eht ekove I .ydob lacisyhp eht ot noitnetta ward ot redro ni 'bew edamdnah' mret eht ekove I .nur ot margorp retupmoc a rof deriuqer snoitcurtsni fo tes a ,'koobdnah' a ,'launam' a sa flesti egap bew eht fo gninoitcnuf eht dna ,segap bew fo noitisopmoc eht ni devlovni ruobal launam eht ot htob noitnetta ward ot redro ni 'bew edamdnah' mret eht ekove I .seicilop bew fo dna segap bew fo gnikam eht htiw tnemegagne evitca gniogno na rof etacovda ot redro ni 'bew edamdnah' mret eht ekove I .skoob stsitra dna ,stelhpmap ,seniz sa hcus ,slairetam tnirp edamdnah dna segap bew edamdnah neewteb noitalerroc a ekam ot redro ni 'bew edamdnah' mret eht ekove I .ytitnedi ro ,ytiruces ,ycavirp ,pihsrenwo ,ngised ,gnitirw ,gnidaer fo snoitnevnoc egnellahc hcihw segap bew ;dnik-a-fo-eno ro ,yraropmet ,lanoisivorp era hcihw segap bew ;snoitaroproc ro sessenisub yb naht rehtar slaudividni yb deniatniam dna edam segap bew ;erawtfos yb naht rehtar dnah yb dedoc segap bew ot refer ot 'bew edamdnah' mret eht ekove I
+  </p>
 </div>
 
 </body>
 </html>
+
+
