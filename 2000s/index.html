@@ -46,6 +46,7 @@
       border-top:2px dashed rgba(255,110,219,0.3);
       border-bottom:2px dashed rgba(255,110,219,0.3);
       padding: 10px;
+      width: min-content;
       white-space: nowrap;
       overflow: hidden;
       font-family: Arial, Helvetica, sans-serif;
@@ -108,7 +109,7 @@
 
     /* MOVE LEFT ANIMATE */
     .animate-weft-left-1 {
-      animation: move-left 30s linear infinite;
+      animation: move-left 120s linear infinite;
       animation-delay: 0s;
     }
     .animate-weft-left-2 {
@@ -136,7 +137,7 @@
 
     /* MOVE UP ANIMATE */
     .animate-warp-up-1 {
-      animation: move-up 30s linear infinite;
+      animation: move-up 120s linear infinite;
       animation-delay: 0s;
     }
     .animate-warp-up-2 {
@@ -162,8 +163,8 @@
 
     /* KEYFRAMES */
     @keyframes move-left {
-      0%   { transform: translateX(100vw);}
-      100% { transform: translateX(-100vw);}
+      0%   { transform: translateX(0);}
+      100% { transform: translateX(-100%);}
       }
     @keyframes move-right {
       0%   { transform: translateX(-100vw);}
